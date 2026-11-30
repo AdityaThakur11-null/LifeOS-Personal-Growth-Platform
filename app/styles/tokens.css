@@ -1,0 +1,83 @@
+/* Cascade order for the whole app. Later layers win over earlier ones. */
+@layer tokens, base, components, app, landing;
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer tokens {
+  :root {
+    /* "light dark" follows the OS when no explicit theme is chosen. */
+    color-scheme: light dark;
+
+    /* Surfaces */
+    --bg: light-dark(#f2f5fb, #060b16);
+    --bg-2: light-dark(#e8edf7, #0a1224);
+    --surface: light-dark(#ffffff, #0d1729);
+    --surface-2: light-dark(#f8faff, #121f38);
+    --surface-3: light-dark(#edf1fa, #182848);
+    --track: light-dark(#e1e8f4, #1a2742);
+    --line: light-dark(rgb(20 40 90 / 0.11), rgb(148 170 215 / 0.14));
+    --line-strong: light-dark(rgb(20 40 90 / 0.24), rgb(148 170 215 / 0.28));
+
+    /* Text */
+    --text: light-dark(#0b1327, #edf2ff);
+    --muted: light-dark(#475775, #9aa8c4);
+    --faint: light-dark(#62708c, #7183a2);
+
+    /* Accents: ion (primary), violet, mint (success), ember (warmth), rose (danger) */
+    --ion: light-dark(#2563eb, #5b9dff);
+    --violet: light-dark(#6a47f0, #9a7bff);
+    --mint: light-dark(#0b8f6a, #4fe3b3);
+    --mint-strong: light-dark(#087052, #74f0c4);
+    --ember: light-dark(#b45f00, #ffb15c);
+    --rose: light-dark(#d3234f, #ff6b8b);
+    --on-accent: #ffffff;
+
+    --hl: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.05));
+    --shadow-c: light-dark(rgb(20 40 90 / 0.2), rgb(0 0 0 / 0.55));
+    --shadow: inset 0 1px 0 var(--hl), 0 1px 2px light-dark(rgb(20 40 90 / 0.06), rgb(0 0 0 / 0.25)), 0 18px 38px -22px var(--shadow-c);
+    --scrim: light-dark(rgb(11 19 39 / 0.45), rgb(2 6 15 / 0.66));
+
+    /* Shape */
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --r-xl: 28px;
+
+    /* Type */
+    --ff-display: var(--font-display), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --ff-body: var(--font-body), Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fs-xs: 0.78rem;
+    --fs-sm: 0.875rem;
+    --fs-md: 1rem;
+    --fs-lg: 1.125rem;
+    --fs-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    --fs-2xl: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
+    --fs-hero: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);
+
+    /* Motion */
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.3%, 1.077 22.4%, 1.121 26.2%, 1.127 28.4%, 1.119 31.3%, 1.05 38.1%, 1.012 43.7%, 0.998 50.5%, 0.996 57%, 1);
+
+    /* Layout */
+    --rail-w: 17rem;
+    --page-max: 74rem;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  /* Tone mapping: any element with data-tone gets --c (main) and --c2 (gradient end). */
+  [data-tone="ion"] { --c: var(--ion); --c2: var(--violet); }
+  [data-tone="violet"] { --c: var(--violet); --c2: var(--ion); }
+  [data-tone="mint"] { --c: var(--mint); --c2: var(--ion); }
+  [data-tone="ember"] { --c: var(--ember); --c2: var(--rose); }
+  [data-tone="rose"] { --c: var(--rose); --c2: var(--violet); }
+}

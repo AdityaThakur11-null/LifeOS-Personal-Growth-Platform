@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LifeOS / Next.js
+node_modules
+.next
+out
+.env.local
+*.tsbuildinfo
+.DS_Store
+!lib/
+!lib/**
